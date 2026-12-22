@@ -21,7 +21,7 @@ import { links } from '../data/site.js';
       <div class="phone phone--lower"><Image src={redesign2} alt="Профіль у новій версії Sokrates" width={232} /></div>
     </CaseCard>
     <CaseCard tag="Вебсервіс" title="EcoMealFarm" description="Сервіс замовлення екопродуктів від локальних фермерів: від аналізу конкурентів до UI.">
-      <div class="laptop"><Image src={ecomeal} alt="Головна сторінка EcoMealFarm" width={520} /></div>
+      <div class="laptop"><Image src={ecomeal} alt="Головна сторінка EcoMealFarm" width={780} /></div>
     </CaseCard>
   </div>
 </section>
@@ -36,7 +36,12 @@ import { links } from '../data/site.js';
   .phone, .laptop { position: relative; flex-shrink: 0; overflow: hidden; border: solid var(--color-device); border-width: 4px 4px 0; }
   .phone { width: 116px; height: 220px; border-radius: 18px 18px 0 0; }
   .phone--lower { margin-top: 18px; }
-  .laptop { width: 260px; height: 160px; border-radius: 12px 12px 0 0; }
+  .laptop { width: calc(100% - 20px); height: 220px; border-radius: 12px 12px 0 0; }
   .phone :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .laptop :global(img) { position: absolute; top: 2.57%; left: 1.67%; width: 96.92%; height: 88.81%; }
+  .laptop :global(img) { width: 100%; height: auto; }
+
+  @media (max-width: 1099px) {
+    .heading { flex-wrap: wrap; gap: 8px 16px; }
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
 </style>

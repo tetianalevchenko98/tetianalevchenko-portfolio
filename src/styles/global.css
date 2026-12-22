@@ -55,3 +55,9 @@ a { color: inherit; text-decoration: none; }
 .button--small { height: 44px; padding: 0 22px; font-size: 15px; border-color: var(--color-text); }
 .button--primary { height: 52px; padding: 0 30px; font-size: 17px; background: var(--color-accent); color: #fff; }
 .button--secondary { height: 52px; padding: 0 28px; font-size: 17px; border-color: var(--color-line-strong); }
+
+/* Телефони та вузькі екрани. Десктоп (від 1100px) це не зачіпає. */
+@media (max-width: 1099px) {
+  body { min-width: 0; }
+  .page { max-width: 640px; padding: 0 20px 32px; }
+}

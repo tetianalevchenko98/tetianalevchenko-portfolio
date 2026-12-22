@@ -16,7 +16,7 @@ import { links } from '../data/site.js';
       <span class="status"><img src={statusDot} alt="" width="7" height="7" />Відкрита до роботи: full-time</span>
     </p>
     <h1>Створюю для бізнесу й освітніх проєктів продукти, якими легко користуватися</h1>
-    <p class="lead">Проєктую вебсайти, лендінги та мобільні застосунки. Працюю над UX-дослідженнями, прототипуванням і UI-дизайном, поєднуючи зручний користувацький досвід, естетику та сучасні AI-технології.</p>
+    <p class="lead">Проєктую вебсайти, лендінги та мобільні застосунки — від UX-досліджень до готового UI.</p>
     <div class="buttons">
       <a class="button button--primary" href="#cases">Переглянути кейси</a>
       <a class="button button--secondary" href={links.cv || undefined} download={links.cv ? true : undefined}>
@@ -49,4 +49,18 @@ import { links } from '../data/site.js';
   }
   .outline { top: 20px; left: 20px; border: 1px solid var(--color-line-strong); }
   .photo :global(img) { top: 0; left: 0; object-fit: cover; }
+
+  @media (max-width: 1099px) {
+    .hero { flex-direction: column; align-items: stretch; gap: 32px; padding: 28px 0 0; }
+    .text { flex: none; gap: 20px; }
+    .meta { flex-direction: column; align-items: flex-start; gap: 6px; white-space: normal; }
+    .meta > img { display: none; }
+    h1 { font-size: clamp(30px, 9vw, 48px); line-height: 1.15; }
+    .lead { font-size: 16px; }
+    .buttons { flex-direction: column; align-self: stretch; gap: 12px; }
+    .buttons .button { width: 100%; }
+    .photo { align-self: center; width: 100%; max-width: 360px; height: auto; aspect-ratio: 360 / 440; }
+    .outline, .photo :global(img) { width: 94.44%; height: 95.45%; }
+    .outline { top: 4.55%; left: 5.56%; }
+  }
 </style>

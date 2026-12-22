@@ -28,4 +28,8 @@ const { tag, title, description } = Astro.props;
   h3 { font: 600 24px/normal var(--font-heading); }
   .arrow { font-size: 20px; font-weight: 500; color: var(--color-accent); }
   .description { font-size: 15px; line-height: 1.5; color: var(--color-text-soft); }
+
+  @media (max-width: 1099px) {
+    .card { min-height: 0; }
+  }
 </style>

@@ -28,4 +28,14 @@ import { links } from '../data/site.js';
   .nav { display: flex; gap: 44px; font-size: 15px; font-weight: 500; }
   .actions { width: 280px; display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
   .language { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px; font-size: 15px; font-weight: 600; }
+
+  @media (max-width: 1099px) {
+    .header { height: auto; flex-wrap: wrap; gap: 4px 12px; padding: 16px 0 4px; }
+    .logo { width: auto; font-size: 18px; }
+    .actions { width: auto; margin-left: auto; gap: 8px; }
+    .actions .button { padding: 0 16px; }
+    .language { padding: 0 4px; }
+    .nav { order: 1; width: 100%; gap: 28px; }
+    .nav a { padding: 12px 0; }
+  }
 </style>
