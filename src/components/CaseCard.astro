@@ -1,0 +1,31 @@
+---
+const { tag, title, description } = Astro.props;
+---
+<article class="card">
+  <div class="media"><slot /></div>
+  <div class="body">
+    <p class="tag">{tag}</p>
+    <div class="title-row">
+      <h3>{title}</h3>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <p class="description">{description}</p>
+  </div>
+</article>
+
+<style>
+  .card {
+    min-height: 327px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-card);
+    border-radius: 20px;
+  }
+  .media { height: 150px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; gap: 16px; padding-top: 22px; background: var(--color-media); }
+  .body { display: flex; flex-direction: column; gap: 8px; padding: 20px 24px 22px; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tag); }
+  .title-row { display: flex; align-items: center; justify-content: space-between; }
+  h3 { font: 600 24px/normal var(--font-heading); }
+  .arrow { font-size: 20px; font-weight: 500; color: var(--color-accent); }
+  .description { font-size: 15px; line-height: 1.5; color: var(--color-text-soft); }
+</style>

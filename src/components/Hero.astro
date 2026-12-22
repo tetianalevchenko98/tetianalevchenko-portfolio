@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/photo.png';
+import dot from '../assets/dot.svg?url';
+import statusDot from '../assets/status-dot.svg?url';
+import download from '../assets/icon-download.svg?url';
+import { links } from '../data/site.js';
+---
+<section class="hero">
+  <div class="text">
+    <p class="meta">
+      <span class="role">UI/UX Designer</span>
+      <img src={dot} alt="" width="4" height="4" />
+      <span>Краків, Польща</span>
+      <img src={dot} alt="" width="4" height="4" />
+      <span class="status"><img src={statusDot} alt="" width="7" height="7" />Відкрита до роботи: full-time</span>
+    </p>
+    <h1>Створюю для бізнесу й освітніх проєктів продукти, якими легко користуватися</h1>
+    <p class="lead">Проєктую вебсайти, лендінги та мобільні застосунки. Працюю над UX-дослідженнями, прототипуванням і UI-дизайном, поєднуючи зручний користувацький досвід, естетику та сучасні AI-технології.</p>
+    <div class="buttons">
+      <a class="button button--primary" href="#cases">Переглянути кейси</a>
+      <a class="button button--secondary" href={links.cv || undefined} download={links.cv ? true : undefined}>
+        Завантажити CV <img src={download} alt="" width="16" height="16" />
+      </a>
+    </div>
+  </div>
+  <div class="photo">
+    <div class="outline"></div>
+    <Image src={photo} alt="Тетяна Левченко" width={680} height={1020} loading="eager" />
+  </div>
+</section>
+
+<style>
+  .hero { display: flex; align-items: center; gap: 96px; padding: 44px 20px 0 0; }
+  .text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .meta { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--color-text-muted); white-space: nowrap; }
+  .role { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); }
+  .status { display: flex; align-items: center; gap: 8px; }
+  /* 58px на макеті 1440px; на вужчих екранах зменшується, щоб лишалося три рядки */
+  h1 { font: 500 clamp(40px, calc((100vw - 636px) * 0.072), 58px)/1.1 var(--font-heading); letter-spacing: -0.01em; }
+  .lead { max-width: 600px; font-size: 17px; line-height: 1.6; color: var(--color-text-soft); }
+  .buttons { display: flex; gap: 14px; }
+  .photo { position: relative; flex-shrink: 0; width: 360px; height: 440px; }
+  .outline, .photo :global(img) {
+    position: absolute;
+    width: 340px;
+    height: 420px;
+    border-radius: 170px 170px 20px 20px;
+  }
+  .outline { top: 20px; left: 20px; border: 1px solid var(--color-line-strong); }
+  .photo :global(img) { top: 0; left: 0; object-fit: cover; }
+</style>

@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import CaseCard from './CaseCard.astro';
+import sokrates from '../assets/sokrates-screen.png';
+import redesign1 from '../assets/redesign-screen-1.png';
+import redesign2 from '../assets/redesign-screen-2.png';
+import ecomeal from '../assets/ecomealfarm-screen.png';
+import { links } from '../data/site.js';
+---
+<section class="cases" id="cases">
+  <div class="heading">
+    <h2>Кейси</h2>
+    <a class="behance" href={links.behance || undefined}>Усі роботи на Behance →</a>
+  </div>
+  <div class="cards">
+    <CaseCard tag="Мобільний застосунок" title="Sokrates" description="Застосунок для підготовки польських випускників до матури: дослідження, user flow, wireframes і UI.">
+      <div class="phone"><Image src={sokrates} alt="Екран застосунку Sokrates" width={232} /></div>
+    </CaseCard>
+    <CaseCard tag="Редизайн · Гейміфікація" title="Sokrates Redesign" description="Нова версія на запит замовника: рівні, серії днів, статистика. Протестовано з користувачами.">
+      <div class="phone"><Image src={redesign1} alt="Екран нової версії Sokrates" width={232} /></div>
+      <div class="phone phone--lower"><Image src={redesign2} alt="Профіль у новій версії Sokrates" width={232} /></div>
+    </CaseCard>
+    <CaseCard tag="Вебсервіс" title="EcoMealFarm" description="Сервіс замовлення екопродуктів від локальних фермерів: від аналізу конкурентів до UI.">
+      <div class="laptop"><Image src={ecomeal} alt="Головна сторінка EcoMealFarm" width={520} /></div>
+    </CaseCard>
+  </div>
+</section>
+
+<style>
+  .cases { display: flex; flex-direction: column; gap: 20px; padding-top: 44px; }
+  .heading { display: flex; justify-content: space-between; align-items: flex-end; }
+  h2 { font: 500 36px/1.1 var(--font-heading); }
+  .behance { font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-position: from-font; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+  .phone, .laptop { position: relative; flex-shrink: 0; overflow: hidden; border: solid var(--color-device); border-width: 4px 4px 0; }
+  .phone { width: 116px; height: 220px; border-radius: 18px 18px 0 0; }
+  .phone--lower { margin-top: 18px; }
+  .laptop { width: 260px; height: 160px; border-radius: 12px 12px 0 0; }
+  .phone :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .laptop :global(img) { position: absolute; top: 2.57%; left: 1.67%; width: 96.92%; height: 88.81%; }
+</style>

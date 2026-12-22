@@ -1,0 +1,57 @@
+:root {
+  --color-bg: #f6f1ec;
+  --color-surface: #ffffff;
+  --color-media: #efe6e1;
+  --color-text: #1e1a1d;
+  --color-text-soft: #4a4146;
+  --color-text-muted: #5e5459;
+  --color-tag: #8a6f7c;
+  --color-accent: #5b2245;
+  --color-line: #e4d9d2;
+  --color-line-card: #eae0da;
+  --color-line-strong: #cbbbc2;
+  --color-device: #2a2226;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  /* Поки є лише десктопна версія */
+  min-width: 1100px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: normal;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+img { display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px 44px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.button--small { height: 44px; padding: 0 22px; font-size: 15px; border-color: var(--color-text); }
+.button--primary { height: 52px; padding: 0 30px; font-size: 17px; background: var(--color-accent); color: #fff; }
+.button--secondary { height: 52px; padding: 0 28px; font-size: 17px; border-color: var(--color-line-strong); }

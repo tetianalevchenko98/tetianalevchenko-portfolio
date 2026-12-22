@@ -1,0 +1,31 @@
+---
+import chevron from '../assets/icon-chevron-down.svg?url';
+import { links } from '../data/site.js';
+---
+<header class="header">
+  <a class="logo" href="/">Тетяна Левченко</a>
+  <nav class="nav" aria-label="Головне меню">
+    <a href="#cases">Кейси</a>
+    <a href="#about">Про мене</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+  <div class="actions">
+    <a class="button button--small" href={links.contact || undefined}>Написати</a>
+    <!-- Перемикання мов з'явиться разом із PL та EN -->
+    <span class="language">UA <img src={chevron} alt="" width="12" height="12" /></span>
+  </div>
+</header>
+
+<style>
+  .header {
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .logo { width: 280px; font: 600 22px/normal var(--font-heading); }
+  .nav { display: flex; gap: 44px; font-size: 15px; font-weight: 500; }
+  .actions { width: 280px; display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+  .language { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px; font-size: 15px; font-weight: 600; }
+</style>
